@@ -3,7 +3,7 @@ kind: index
 level: 0
 version: 4
 created: 2026-12-22
-updated: 2026-12-22
+updated: 2026-12-27
 tags: [routing]
 ---
 
@@ -14,6 +14,8 @@ The map of the vault, read first in every chat. It says where each fact lives; t
 - **First run:** if [[SETUP]] is still in this folder, the vault is new. Go on with it in a chat that opens without a task of its own.
 
 ## Read order
+
+**0. A chat that is in no Claude project** reads *Outside a project* in [[SECURITY]] before anything else in the vault: where the setting is `ask`, it asks for the passphrase and reads on only after `PASS`.
 
 **1. This file, then `python3 "Level 0 - Router/vault_read.py" start`**, which prints the rest of what every chat needs:
 

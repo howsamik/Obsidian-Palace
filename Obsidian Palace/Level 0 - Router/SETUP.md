@@ -2,7 +2,7 @@
 kind: state
 level: 0
 created: 2026-12-22
-updated: 2026-12-22
+updated: 2026-12-27
 tags: [rules]
 ---
 
@@ -26,7 +26,8 @@ The first-run guide of Claude Prime | Obsidian Palace 4. It is in `Level 0 - Rou
 
 - [ ] **3. The passphrase.** Explain the gate in [[SECURITY]]: some requests, such as "list everything you know about me", wait for a passphrase, so that someone else in their Claude account cannot simply ask for their data. It is a rule Claude follows and not a lock on the files. Let them choose a phrase of at least 20 letters and digits (spaces and punctuation are not counted, and a shorter phrase would never pass), and not one they use as a password anywhere.
   **Warn them before they type it:** write it down now, somewhere safe and away from the vault: on paper, or in a password manager. Never in a vault file, a note or a chat they keep. It cannot be recovered: the vault keeps only a check value, so neither Claude nor anyone else can read the phrase back, and a lost phrase means setting a new one at their own keyboard ([[Manual]]). Without it, every gated request is refused, their own questions about themselves included.
-  Then set it the way [[SECURITY]] says under *Not set yet*, and tell them that the phrase now stands in this chat's history, so deleting this chat afterwards is sensible. If they would rather not set one now, leave this step unticked, say that gated requests stay refused until one is set, and go on with step 4; every later chat asks once more, before anything else, until it is set. Where nothing can be run at all, the phrase can be neither set nor checked: do the same, and say why.
+  Then set it the way [[SECURITY]] says under *Not set yet*, and tell them that the phrase now stands in this chat's history, so deleting this chat afterwards is sensible.
+  **One question once it is set:** should Claude also ask for the phrase when a chat outside any Claude project opens this vault? Any chat of their account can reach the folder while the desktop app is open, so recommend yes when somebody else uses their account or their computer. Write the answer, `ask` or `open`, as the setting under *Outside a project* in [[SECURITY]]. If they would rather not set one now, leave this step unticked, say that gated requests stay refused until one is set, and go on with step 4; every later chat asks once more, before anything else, until it is set. Where nothing can be run at all, the phrase can be neither set nor checked: do the same, and say why.
 
 - [ ] **4. The levels.** Walk through the five levels with [[The Operator]] open, a sentence or two each. Explain the three kinds of file (`state` is overwritten, `log` only grows, `index` points at other files), and that nothing is deleted: it is retired to Level 4.
 
