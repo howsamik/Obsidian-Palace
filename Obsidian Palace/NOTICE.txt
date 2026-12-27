@@ -1,7 +1,7 @@
 Obsidian Palace 4
 Copyright (C) 2026 @whysamik
 Made by @whysamik (Instagram) · @whysamik_ (Discord)
-https://github.com/howsamik/Obsidian-Palace-4
+https://github.com/howsamik/Obsidian-Palace
 
 This work is free software: you can redistribute it and/or modify it under the
 terms of the GNU General Public License, version 3, as published by the Free
