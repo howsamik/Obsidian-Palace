@@ -28,16 +28,16 @@ def hollow(p, t, first):
 def look(V, name):
     born = json.loads(rd(V / "Level 0 - Router/release.json") or "{}"); name = name or born.get("name") or G.stop("give the person's name, as it stands in the rules, with --name.")
     r = rd(V / ROU) or G.stop("there is no Obsidian Palace here: ROUTER is missing."); m = re.search(r"(?m)^release:\s*(\S+)", r); known = json.loads((KNOWN / "index.json").read_text())
-    first = "**First run:**" in r; have = m[1] if m else None; out = []
+    first = "**First run:**" in r; seen, out = [], []
     for p in G.RULES:
         cur, new = rd(V / p), rd(G.BLANK / p)
         if p == SET and cur is None: continue
         if p.endswith(".md"): new = named(new, name)
         if p == SET and born: new = G.begun(new)
         if cur is None: out.append(dict(file=p, state="new", text=new)); continue
-        h = G.mark(p, cur, name)
+        h = G.mark(p, cur, name); seen += [k["release"] for k in known.get(p, []) if k["mark"] == h]
         if h == G.mark(p, new, name): out.append(dict(file=p, state="same")); continue
-        if h == born.get("files", {}).get(p) or h in [k["mark"] for k in known.get(p, [])]: out.append(dict(file=p, state="replace", text=hollow(p, new, first), old=cur)); have = have or next((k["release"] for k in reversed(known.get(p, [])) if k["mark"] == h), None); continue
+        if h == born.get("files", {}).get(p) or h in [k["mark"] for k in known.get(p, [])]: out.append(dict(file=p, state="replace", text=hollow(p, new, first), old=cur)); continue
         if p == SET: out.append(dict(file=p, state="same")); continue                       # setup is going on: its ticks are theirs
         olds = [named((KNOWN / k["file"]).read_text(encoding="utf-8"), name) for k in known.get(p, [])] + [new]; base = max(olds, key=lambda o: difflib.SequenceMatcher(None, o.splitlines(), cur.splitlines()).ratio(), default="")
         a, b, c = (hollow(p, t, first) for t in (cur, base, new))
@@ -47,7 +47,7 @@ def look(V, name):
         if q.returncode == 0 and q.stdout.decode("utf-8") == a: out.append(dict(file=p, state="same")); continue   # their change is there, and so is the release
         out.append(dict(file=p, state="both" if q.returncode == 0 else "ask", text=q.stdout.decode("utf-8"), old=cur, base=b, mine=a, new=c, hits=q.returncode))
     news = [n for n in json.loads((HERE.parents[1] / "news.json").read_text(encoding="utf-8")) if not re.search(n["has"][1], rd(V / n["has"][0]) or "")]
-    return dict(name=name, have=have, to=G.release(), files=out, news=news)
+    return dict(name=name, have=m[1] if m else max(seen, default=None), to=G.release(), files=out, news=news)
 def label(p): return p.rsplit("/", 1)[-1].rsplit(".", 1)[0] if p.endswith(".md") else p.rsplit("/", 1)[-1]
 def own(L):
     both, ask = [label(f["file"]) for f in L["files"] if f["state"] == "both"], [label(f["file"]) for f in L["files"] if f["state"] == "ask"]
