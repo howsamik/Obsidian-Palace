@@ -125,6 +125,21 @@ A row goes where it belongs in the order. *Open when* is a trigger: the situatio
 
 The section numbers of [[PROTOCOL]] and this file are cited all over the vault, so a number never changes. A new section goes at the end and takes the next one.
 
+## 2.19 Locked lines
+
+A locked line is encrypted: its text cannot be read without the passphrase, in Obsidian or anywhere else. In the note it is a small folded box with a date and a label. Everything around it stays plain text.
+
+- **When:** [user] says to lock something, or says yes to your offer. Offer it at most once for a thing they call secret. Do not lock on your own: a line you cannot read is a line you cannot use. What you should know and keep quiet about gets the marker `**[sensitive]**` instead (§1.5).
+- **How:** `vault_lock.py add "<Note>" "<label>"` with the text on standard input. It needs no passphrase, only that one was set. The label stays readable, so it names the kind of thing and nothing more: "Bank", "A letter". The text itself goes nowhere else, not into a reply or a commit either.
+- **Reading:** `vault_lock.py read` after a `PASS` ([[SECURITY]]). Answer what was asked and no more. Until then say only that a locked line is there, and where.
+- **Changing:** the text inside a box cannot be edited by hand. Lock the new text and take the old box out with `drop`. A box deleted by hand is simply gone. A lost passphrase loses every locked line for good: say so before the first one.
+
+## 2.20 Updates
+
+`release:` in [[ROUTER]]'s front-matter says which release the rules and tools in this vault are. The plugin *Obsidian Palace* brings newer ones: its skill `obsidian-update` names the newest release in its description. When that is higher than this vault's, offer the update once in a chat that has no task of its own, and let the skill do it. It shows what changes in plain words, keeps every change that [user] made to a rule, and keeps the old files. Without the plugin, a new release is copied by hand as the README says.
+
+`release.json` in Level 0 holds the fingerprints of the files as they were delivered, so that the next update can tell which ones were changed here. Leave it as it is.
+
 ## Related
 
 [[PROTOCOL]] · [[ROUTER]] · [[SECURITY]] · [[Inbox]] · [[Decisions]] · [[Changelog]] · [[Preferences]] · [[Preferences Additions]] · [[Reference Shelf]] · [[Outcached]] · [[Workbench]]

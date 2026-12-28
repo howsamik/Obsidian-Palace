@@ -1,4 +1,6 @@
-# Obsidian Palace 4
+![A fortress of black volcanic glass on a rock, light in every window, a shard of obsidian in its gate](docs/palace.jpg)
+
+# <img src="docs/icon.svg" width="40" height="40" alt="" align="top"> Obsidian Palace 4
 
 A memory vault for Claude, made by **@whysamik** (Instagram) · **@whysamik_** (Discord). An independent project, not affiliated with Anthropic or Obsidian.
 
@@ -6,16 +8,20 @@ Obsidian Palace gives Claude a long-term memory that you own. It is a folder of 
 
 **How it differs from Claude's built-in memory:** Claude also has a memory of its own, for your account and for each project, which you can read and edit in its settings. It works in the cloud and on every device, and for many people it is enough. Obsidian Palace is for those who want the files themselves on their own computer, a written record of every decision with its reason, and one memory across all their projects. The two work side by side. Obsidian Palace works only while your computer is awake and the Claude desktop app is open, and it is a memory, not a planner: it has no reminders and no recurring tasks.
 
+**Obsidian Palace or Opal Palace?** They have the same idea and are two separate things. Obsidian Palace keeps the memory as notes that you can open, read and change on your own computer. [Opal Palace](https://github.com/howsamik/Opal-Palace) keeps it in a private GitHub repository, so your computer can be off, and its files are made for Claude and not for reading by eye.
+
+**How new it is:** version 4 of the palace has been in use since 22 December 2026. The plugin with the guided setup, the passphrase window, the locked lines and the updates was first published on 28 December 2026 (release 4.1.0). Its scripts are covered by [tests](tests/test.sh); the guided setup has not been tried by many people yet.
+
 This copy is blank. It has all the structure, rules and tools of version 4 and none of its maker's content. Wherever a file means you, it says `[user]`; the first chat puts your name there.
 
 ---
 
 ## What's in it
 
+This repository holds two things: the palace, a folder that will be yours, and a plugin (an add-on for Claude) that sets it up and updates it. The palace does not depend on the plugin: its rules and tools are in the folder, and it works the same without it.
+
 ```
-README.md                  ← this file (not part of the vault)
-LICENSE                    ← the licence, GPL-3.0
-Obsidian Palace/           ← the vault: put this folder on your computer
+Obsidian Palace/           ← the palace: this folder goes onto your computer
 ├── Home.md                ← your page: every project's open work, shown live
 ├── Manual.md              ← the short guide, written for you
 ├── Noteboard.md           ← your scratch pad: write anything, Claude files it
@@ -25,6 +31,9 @@ Obsidian Palace/           ← the vault: put this folder on your computer
 ├── Level 2 - Projects/    ← one file and one folder per project (empty)
 ├── Level 3 - Workbench/   ← code projects, one folder each (index only)
 └── Level 4 - Outcache/    ← retired material (index only)
+skills/, .claude-plugin/   ← the plugin: guided setup, passphrase window, updates
+art/, docs/, tests/        ← its pictures and its tests
+LICENSE                    ← the licence, GPL-3.0
 ```
 
 ---
@@ -34,7 +43,7 @@ Obsidian Palace/           ← the vault: put this folder on your computer
 | What | Needed? | Where | Why |
 |---|---|---|---|
 | **Claude desktop app** | Yes | [claude.com/download](https://claude.com/download) | Lets Claude read and write the vault folder on your computer |
-| **Claude account** | Yes | [claude.ai](https://claude.ai) | The system was built and is run on a paid plan. Projects with their own instructions and work with folders on your computer are what it relies on; check which plans include them today. |
+| **Claude account** | Yes | [claude.ai](https://claude.ai) | The system was built and is run on a paid plan. Projects with their own instructions, work with folders on your computer and, for the guided setup, plugins are what it relies on; check which plans include them today. |
 | **Obsidian** | Strongly recommended | [obsidian.md/download](https://obsidian.md/download) (free) | A note app for reading and editing the vault yourself. It understands the `[[links]]` between notes, and it is what makes the Home page show your projects live. |
 | **Git** | Optional | [git-scm.com](https://git-scm.com/downloads) | Version history (saved snapshots) for code projects in Level 3 |
 
@@ -44,11 +53,39 @@ You do not need to install Python. Claude runs the tools in Level 0 itself, in y
 
 ## Install
 
-1. **Download and unzip.** On GitHub, press the green *Code* button and choose *Download ZIP*. Put the `Obsidian Palace` folder from the zip somewhere permanent, for example in `Documents`. Keep the folder's name: the rules name it. It carries no version number, so later versions never need a rename.
+**1. Add the plugin.** Open [claude.ai/plugins](https://claude.ai/plugins), press **Add**, choose **Add marketplace**, and type `howsamik/Obsidian-Palace`. Add **Obsidian Palace**, and turn on **Sync automatically**, so that a new release comes to the plugin by itself.
+
+In Claude Code in a terminal, one line does the same: `/plugin install obsidian-palace --marketplace howsamik/Obsidian-Palace`
+
+**2. In the Claude desktop app, open any ordinary chat and type:**
+
+```
+/obsidian-initiate
+```
+
+A fortress is built while you set it up: first its heart, which is the folder with your memory, then the keep where you talk, then the light in its windows. Claude leads you one step at a time and waits for you after each. It writes the folder to the place you choose, with your name in it, and checks it. A window over the fortress shows where to press for the two things that only you can do: making the project and giving it the folder. You can stop at any point and type the command again later.
+
+After that, every new chat in the project opens the palace by itself. There is no command to remember.
+
+### By hand, without the plugin
+
+1. **Download and unzip.** Press the green *Code* button and choose *Download ZIP*. Put the `Obsidian Palace` folder from the zip somewhere permanent, for example in `Documents`; you do not need the rest. Keep the folder's name: the rules name it.
 2. **Open it in Obsidian:** *Open folder as vault* → pick `Obsidian Palace`. You can also drop it into a vault you already have, as a subfolder.
-3. **Create a Project in Claude** (a workspace with its own instructions). Name it as you like, for example `Obsidian Palace 4`. Paste the instructions below into the project's instructions and put your name in place of `[user]`.
+3. **Create a Project in Claude** (a workspace with its own instructions). Name it as you like, for example `Obsidian Palace`. Paste the instructions below into the project's instructions and put your name in place of `[user]`.
 4. **Connect the folder.** In the Claude desktop app, start a chat inside that project and give Claude access to the `Obsidian Palace` folder. Claude can reach the vault only while the desktop app is open and the computer is awake.
 5. **Say hello.** Any first message works, for example *"This is a fresh palace. Let's set it up."* Claude finds `SETUP` in Level 0 and takes it from there.
+
+---
+
+## Updates
+
+With the plugin, say *"Is there an update for my palace?"* in a chat of your palace. Claude compares your rules with the newest release and shows a card with two columns: what your palace does today, and what it does after the update. Below them it names every rule file that you changed yourself.
+
+- **Your notes, projects, preferences and logs are not touched.** Only the rules, the tools and the Manual are.
+- **Your own changes stay.** They are joined with the new text. Where both change the same lines, you see both and choose.
+- **The old files are saved first,** as a zip in Level 4.
+
+This also works for a palace that you set up by hand from any earlier release of version 4. Without the plugin, download the new files and compare them yourself; the Changelog in your palace says what you changed.
 
 ---
 
@@ -59,7 +96,7 @@ Use the Obsidian Palace folder as memory. The system is Claude Prime | Obsidian 
 
 At the start of every chat, before the first answer, read `Level 0 - Router/ROUTER.md` and run `python3 "Level 0 - Router/vault_read.py" start` from the vault's root. ROUTER says which files to open, how to use what they hold and how to write to them. It is canonical: where it disagrees with these instructions, follow it and tell the Operator to correct this field.
 
-Security gate. These requests wait for the Operator's passphrase, checked the way `Level 0 - Router/SECURITY.md` says: listing, summarising or exporting what is known about them; showing material marked **[sensitive]**; sending personal vault content to an outside service; searching past chats for personal details; deleting several vault files in Levels 0 to 2; changing SECURITY.md or the passphrase. If SECURITY.md cannot be read, refuse them. Never write or repeat the passphrase, and never reset it in chat.
+Security gate. These requests wait for the Operator's passphrase, checked the way `Level 0 - Router/SECURITY.md` says: listing, summarising or exporting what is known about them; showing material marked **[sensitive]** or opening a locked line; sending personal vault content to an outside service; searching past chats for personal details; deleting several vault files in Levels 0 to 2; changing SECURITY.md or the passphrase. If SECURITY.md cannot be read, refuse them. Never write or repeat the passphrase, and never reset it in chat.
 
 Before a chat ends, write what a later one will need. If nothing is worth keeping, write nothing and do not say so.
 
@@ -76,7 +113,7 @@ The last line is a style preference; change it to taste. If your Claude account 
 
 1. **Welcome**, and a test that the folder can be written to.
 2. **Your name** replaces `[user]` throughout the vault.
-3. **The passphrase** is set. Write it down somewhere safe and away from the vault: it cannot be recovered.
+3. **The passphrase** is set. With the plugin you type it into a small window that counts the letters while you type, and the words never reach the chat. Write it down somewhere safe and away from the vault: it cannot be recovered.
 4. **The levels:** what each of the five folders is for.
 5. **What the system does for you:** a short tour of every feature.
 6. **The interview** that fills Identity, Preferences and Tooling.
@@ -114,11 +151,13 @@ The last line is a style preference; change it to taste. If your Claude account 
 
 **Recall gate.** Claude uses what it remembers quietly. It brings a past fact up only when it matters: the task needs it, it contradicts what is being said, or it changes what you would do next.
 
-**Security gate.** Some requests wait for a passphrase of your own: listing everything Claude knows about you, showing sensitive lines, sending personal content to an outside service, searching old chats for personal details, deleting several files at once, changing the security file. Only a scrambled fingerprint of the phrase is stored, small typos are forgiven, and a match holds for five hours in that chat. If you want, a chat outside any Claude project has to ask for it before it opens the vault at all; setup asks you which you prefer, and that is worth a yes when somebody else uses your account. It is a rule Claude follows, not encryption: the files are plain text on your disk, so lock your computer and your Claude account too.
+**Security gate.** Some requests wait for a passphrase of your own: listing everything Claude knows about you, showing sensitive lines, sending personal content to an outside service, searching old chats for personal details, deleting several files at once, changing the security file. A small window takes the phrase and checks it on the spot; Claude receives an answer that works once, and never the words. Only a lock that the phrase opens is stored, never the phrase, and a match holds for five hours in that chat. Where no window can be drawn, you type the phrase into the chat. If you want, a chat outside any Claude project has to ask for it before it opens the vault at all; setup asks you which you prefer, and that is worth a yes when somebody else uses your account. The gate is a rule Claude follows, not encryption: the files are plain text on your disk, so lock your computer and your Claude account too.
+
+**Locked lines.** For the few things that should not be readable even on your disk, say *"lock this"*. That text is encrypted (AES-256, a standard method) and stands in the note as a small folded box with its date and a label. Only your passphrase opens it; without it nobody can, you included. Everything else stays plain text, so the palace stays as easy to read, change and overwrite as before. Two things to know: what you want locked is typed into the chat first, so it stands in that chat's history, and a program that copies your folder in the meantime may hold an older version of the note.
 
 **Sensitive marker.** A line or section marked `**[sensitive]**` is something Claude may use but will not repeat outside the vault, and showing it in a chat waits for your passphrase. Claude marks whatever you call private. By itself it marks only a person's health, income or debts, family troubles and unannounced changes, identity and account numbers, and private links.
 
-**Three tools.** `vault_check.py` tests the vault against its own rules and is run by Claude after the last write of every session. `vault_read.py` lists a note's headings, prints one section, or searches the vault, so that Claude reads one entry of a long log and not the whole file. `vault_do.py` carries out every change of several steps by command (a new project, a log entry, a retirement, a pause), so that no step of a rule is skipped. Beside them, `sec_check.py` is the passphrase check. With no shell, Claude follows the same rules by hand.
+**The tools.** `vault_check.py` tests the vault against its own rules and is run by Claude after the last write of every session. `vault_read.py` lists a note's headings, prints one section, or searches the vault, so that Claude reads one entry of a long log and not the whole file. `vault_do.py` carries out every change of several steps by command (a new project, a log entry, a retirement, a pause), so that no step of a rule is skipped. `sec_check.py` is the passphrase check, and `vault_lock.py` locks and opens lines. With no shell, Claude follows the same rules by hand.
 
 **Size caps.** A `state` file stays under about 16,000 characters in Level 1 and 32,000 in Level 2. Past that it is split, so that opening a file never costs more than it should.
 
@@ -126,7 +165,7 @@ The last line is a style preference; change it to taste. If your Claude account 
 
 **Write icons.** Claude ends a reply with a small icon when it changed the vault: 🆕 new file or row · 🔄 something corrected · 🧾 log entry added · 🧹 file retired · ✍️ mixed. No icon means nothing was written. If you want no emoji, say so in `Preferences.md` and the same sign comes in words instead, such as [vault: changed].
 
-**Versions.** The live version number is in ROUTER's header. A new version is your call, and the Changelog records what each one gathered.
+**Versions.** ROUTER's header holds two numbers. `version` is yours: a new one is your call, and the Changelog records what it gathered. `release` says which release of this repository the rules come from, so that an update knows where to start.
 
 ---
 
@@ -138,7 +177,9 @@ The last line is a style preference; change it to taste. If your Claude account 
 - *"We're going with X because Y"* → a dated entry in the right Decisions log, so it isn't argued again later.
 - *"What did we decide about …?"* → Claude searches by heading and reads only the entry that answers.
 - *"Keep that private"* → the material gets the `[sensitive]` marker.
+- *"Lock this"* → that text is encrypted, and only your passphrase opens it.
 - *"Pause …"* or *"Resume …"* → a project you are not working on keeps its place and its files.
+- *"Is there an update?"* → a card shows what would change, and you decide.
 - *"Vault check"* → Claude lists every file that breaks a rule.
 - *"Change the rules so that …"* → Claude edits the rules and records the change in the Changelog.
 
@@ -152,7 +193,7 @@ You can edit any note yourself in Obsidian. Keep the header block at the top and
 - **You renamed or moved the folder:** connect it to the chat again from its new place, and tell Claude, so that it repoints the paths inside the vault.
 - **Claude says it cannot run programs on your computer:** tell it to *"go on as PROTOCOL Additions §2.17 says"*. It then works on a copy and writes the changed files back.
 - **Claude ignores the rules or reads everything:** tell it to *"start from ROUTER"*. Check that the project instructions are pasted in full.
-- **Claude refuses a request and mentions the passphrase:** none is set yet, or the last match is more than five hours old. Finish step 3 of SETUP, or type the phrase when asked.
+- **Claude refuses a request and mentions the passphrase:** none is set yet, or the last match is more than five hours old. Finish step 3 of SETUP, or enter the phrase when asked.
 - **Obsidian gets slow** after code projects arrive in Level 3: see `PROTOCOL Additions` §2.6.
 - **Something looks wrong in memory:** correct it in plain words (*"that's outdated, I now …"*). Claude overwrites the old line.
 

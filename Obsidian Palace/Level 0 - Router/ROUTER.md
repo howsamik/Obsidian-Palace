@@ -2,6 +2,7 @@
 kind: index
 level: 0
 version: 4
+release: 4.1.0
 created: 2026-12-22
 updated: 2026-12-27
 tags: [routing]
@@ -62,4 +63,4 @@ What a later chat will need is written before this one ends. When a piece of wor
 - **Level 3 - Workbench:** the code of software projects, listed in [[Workbench]]. The vault's write rules stop at this folder ([[PROTOCOL Additions]] §2.6).
 - **Level 4 - Outcache:** what was retired, listed in [[Outcached]]. Look here only for something old.
 
-The tools in this folder run in your own shell: `vault_read.py` reads, `vault_do.py` changes, `vault_check.py` tests the vault against its rules, and `sec_check.py` checks the passphrase.
+The tools in this folder run in your own shell: `vault_read.py` reads, `vault_do.py` changes, `vault_check.py` tests the vault against its rules, `sec_check.py` checks the passphrase, and `vault_lock.py` locks single lines with it ([[PROTOCOL Additions]] §2.19).

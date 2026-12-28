@@ -251,8 +251,9 @@ for p, s in text.items():
 
 # SECURITY's check value and the version field (2.9)
 sec = text.get("Level 0 - Router/SECURITY.md", "")
-if sec and (len(re.findall(r"(?m)^salt=[0-9a-f]{16,}\s*$", sec)) != 1 or len(re.findall(r"(?m)^hash=[0-9a-f]{64}\s*$", sec)) != 1):
-    bad("Level 0 - Router/SECURITY.md", "the check value is not one salt= line and one hash= line")
+new, old = (len(re.findall(r"(?m)^" + x + r"\s*$", sec)) for x in (r"lock=(?:none|[\w.-]{150,})", r"salt=[0-9a-f]{16,}\r?\nhash=[0-9a-f]{64}"))
+if sec and new + old != 1:
+    bad("Level 0 - Router/SECURITY.md", "the check value is not one lock= line, or one salt= line with its hash= line")
 script, named = "Level 0 - Router/sec_check.py", re.findall(r"(?m)^script=([0-9a-f]{64})\s*$", sec)
 if sec and not os.path.exists(script):
     bad(script, "the passphrase script is missing")

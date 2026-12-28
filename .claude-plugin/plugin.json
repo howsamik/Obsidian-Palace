@@ -1,0 +1,10 @@
+{
+  "name": "obsidian-palace",
+  "displayName": "Obsidian Palace",
+  "version": "4.1.0",
+  "description": "A long-term memory for Claude in a folder of plain notes on your own computer. The plugin sets the palace up with you, draws its passphrase window and brings its updates; the rules live in the folder itself.",
+  "author": { "name": "whysamik" },
+  "homepage": "https://github.com/howsamik/Obsidian-Palace",
+  "license": "GPL-3.0",
+  "icon": "./docs/icon.png"
+}

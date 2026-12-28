@@ -242,6 +242,9 @@ def glance():
               + "\n".join(out))
 
 def cmd_start():
+    m = re.search(r"(?m)^release:[ \t]*(\S+)", open("Level 0 - Router/ROUTER.md", encoding="utf-8").read())
+    if m:
+        print(f"Obsidian Palace, release {m.group(1)}. A newer one is offered as PROTOCOL Additions 2.20 says.\n")
     security_short()
     if os.path.exists("Level 0 - Router/SETUP.md"):
         print("SETUP.md is in Level 0: this vault is new. If this chat opened without a task of its own, or the user says"

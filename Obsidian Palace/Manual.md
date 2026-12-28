@@ -32,19 +32,32 @@ Each project is one file in `Level 2 - Projects/` and a folder beside it named `
 - **"What did we decide about …?"** or **"Where is …?"**: Claude searches the vault by heading and reads only the entry that answers.
 - **"Flush the inbox"**: the entries in the Inbox are filed into their proper files.
 - **"Outcache …"**: a file you no longer want is moved to `Level 4 - Outcache/`. Nothing is deleted.
+- **"Lock this: …"**: that text is encrypted and sits in its note as a small folded box. Only your passphrase opens it (below).
+- **"Update the palace"**: with the plugin *Obsidian Palace*, Claude shows what a new release changes compared with your vault, keeps every rule you changed yourself, and saves the old files first.
 - **"Bump the version"**: a new version is your call. Claude says when a round of changes looks like one.
 
 ## The passphrase
 
-Claude asks for it before it lists or summarises what it knows about you, shows anything marked sensitive, sends your personal content to an outside service, searches old chats for personal details, deletes several vault files at once, or changes the security file. Capitals, spaces and punctuation do not matter, and up to two typos pass. Once it matches, Claude does not ask again in that chat for five hours; a different chat asks afresh. After two misses in one chat, those requests stay locked for that chat, and the attempt is logged.
+Claude asks for it before it lists or summarises what it knows about you, shows anything marked sensitive, opens a locked line, sends your personal content to an outside service, searches old chats for personal details, deletes several vault files at once, or changes the security file.
 
-There is no reset in chat. To set a new passphrase yourself, open a terminal in the vault's `Level 0 - Router` folder and run (on macOS or Linux, type `python3` for `python`):
+With the plugin *Obsidian Palace* you type it into a small window in the chat. The words stay in that window: they are not in the chat's history, and Claude does not see them. Without the plugin you type it into the chat. Capitals, spaces and punctuation do not matter. Once it matches, Claude does not ask again in that chat for five hours; a different chat asks afresh. After two misses in one chat, those requests stay locked for that chat, and the attempt is logged.
+
+**Two kinds of private:**
+
+| You say | What happens | Who can read it |
+|---|---|---|
+| "Keep this private" | The line is marked. Claude uses it quietly and never repeats it outside the vault | Anyone who opens the folder on your computer |
+| "Lock this" | The text is encrypted. Claude cannot use it until you give the passphrase | Only you, with the passphrase |
+
+A locked box can be deleted or replaced like any other text, but not edited inside by hand.
+
+**A new passphrase:** ask for one in chat. Claude checks the present one first, and the locked lines are locked again with the new one. **If you forgot it,** there is no reset in chat. Open a terminal in the vault's `Level 0 - Router` folder and run (on macOS or Linux, type `python3` for `python`):
 
 ```bash
 python sec_check.py set
 ```
 
-Type the new phrase, at least 20 letters and digits long (spaces and punctuation are not counted), and press Enter. Then press Ctrl+Z and Enter on Windows, or Ctrl+D on macOS and Linux. Paste the two lines it prints over the old `salt=` and `hash=` lines in [[SECURITY]].
+Type the new phrase, at least 20 letters and digits long (spaces and punctuation are not counted), and press Enter. Then press Ctrl+Z and Enter on Windows, or Ctrl+D on macOS and Linux. Paste the line it prints over the old `lock=` line in [[SECURITY]] (or over the two lines `salt=` and `hash=`). Lines that were locked with the forgotten one stay locked for good.
 
 ## The icon at the end of a reply
 

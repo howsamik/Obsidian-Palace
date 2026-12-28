@@ -1,0 +1,12 @@
+{
+  "name": "obsidian-palace",
+  "description": "Obsidian Palace: a long-term memory for Claude in a folder on your own computer.",
+  "owner": { "name": "whysamik" },
+  "plugins": [
+    {
+      "name": "obsidian-palace",
+      "source": "./",
+      "description": "A long-term memory for Claude in a folder of plain notes on your own computer, with a guided setup, a passphrase window and updates that keep your own changes."
+    }
+  ]
+}

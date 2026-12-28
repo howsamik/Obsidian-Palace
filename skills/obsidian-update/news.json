@@ -1,0 +1,7 @@
+[
+ {"since": "4.0.1", "title": "Folders where nothing can be run", "today": "Where Claude cannot run its tools in your folder, saving can go wrong.", "after": "Claude then works on a copy and writes back only what changed.", "has": ["Level 0 - Router/PROTOCOL Additions.md", "## 2\\.17 "]},
+ {"since": "4.0.3", "title": "Chats outside your project", "today": "Any chat of your Claude account can open the palace.", "after": "You decide whether such a chat must ask for the passphrase first.", "has": ["Level 0 - Router/SECURITY.md", "## Outside a project"]},
+ {"since": "4.1.0", "title": "The passphrase", "today": "You type it into the chat, so it stays in that chat's history.", "after": "You type it into a small window. The words never reach the chat, and Claude does not see them.", "has": ["Level 0 - Router/sec_check.py", "def lock_of"]},
+ {"since": "4.1.0", "title": "Lines only you can open", "today": "Private lines are marked, but whoever opens the folder can read them.", "after": "Say “lock this”, and that text is encrypted. Everything else stays plain text, as before.", "has": ["Level 0 - Router/vault_lock.py", "def add"]},
+ {"since": "4.1.0", "title": "Updates", "today": "You download a new version and copy the files yourself.", "after": "Claude shows a card like this one, keeps your own changes and saves the old files first.", "has": ["Level 0 - Router/PROTOCOL Additions.md", "## 2\\.20 "]}
+]

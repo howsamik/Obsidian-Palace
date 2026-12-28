@@ -16,7 +16,7 @@ How the vault is written. *In short* is enough for a change made with `vault_do.
 - **Put it where it will be looked for.** [[ROUTER]]'s Map says where; a project's facts go into its own file or parts. If the home is not clear, it is an [[Inbox]] entry. If the passphrase was asked for and not given in this chat, a new fact goes into the Inbox with a note saying so, not into a topic file.
 - **A file's `kind` says how it changes.** A `state` file holds what is true now: replace the old line (`replace`), so that two answers never stand side by side. A `log` holds what happened: add a dated entry (`entry`), and when a decision changes, add a new one. In an `index`, a row goes where it belongs in the order.
 - **Write the finding, in words that stand alone.** A later chat may read that one line and nothing else, so name the project, the file and the value. "Research goes to one tool, building to another", not "looked into their tools". A log entry is the outcome, a `Why:` line and a `Links:` line.
-- **What is private is marked, never left out.** Start the line with `**[sensitive]**` when [user] calls something private, whatever it is, a name included. Without being asked, mark only a person's health, income or debts, family troubles, or a change in their life that nobody knows yet; identity and account numbers; and private links. Write the fact in full. Marked lines stay in the vault (§1.5). Everything else is ordinary, and you give it when asked: names and roles, prices and quotes, suppliers and clients, dates and plans.
+- **What is private is marked, never left out.** Start the line with `**[sensitive]**` when [user] calls something private, whatever it is, a name included. Without being asked, mark only a person's health, income or debts, family troubles, or a change in their life that nobody knows yet; identity and account numbers; and private links. Write the fact in full. Marked lines stay in the vault (§1.5). A marked line can still be read by anyone who opens the folder: when they want a line that nobody can read without the passphrase, lock it (§2.19). Everything else is ordinary, and you give it when asked: names and roles, prices and quotes, suppliers and clients, dates and plans.
 - **End the reply with the icon the command prints.** It says that the vault was written to, so no sentence has to.
 
 ## 1.1 Front-matter — required on every file
@@ -79,7 +79,7 @@ If they want no emoji, use the words the command prints beside it: [vault: new],
 
 ## Also in `PROTOCOL Additions`
 
-One section at a time (`vault_read.py section "PROTOCOL Additions" 2.3`): links and names §2.1 and §2.2 · size §2.3 · retiring §2.4 · Inbox §2.5 · code in Level 3 §2.6 · tags §2.7 · before a new file §2.8 · versions §2.9 · the check §2.10 · projects and their parts §2.11 · reading §2.12 · Noteboard §2.13 · Home and Manual §2.14 · first run §2.15 · commands §2.16 · no shell §2.17 · indexes and section numbers §2.18.
+One section at a time (`vault_read.py section "PROTOCOL Additions" 2.3`): links and names §2.1 and §2.2 · size §2.3 · retiring §2.4 · Inbox §2.5 · code in Level 3 §2.6 · tags §2.7 · before a new file §2.8 · versions §2.9 · the check §2.10 · projects and their parts §2.11 · reading §2.12 · Noteboard §2.13 · Home and Manual §2.14 · first run §2.15 · commands §2.16 · no shell §2.17 · indexes and section numbers §2.18 · locked lines §2.19 · updates §2.20.
 
 ## Related
 
