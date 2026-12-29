@@ -21,16 +21,18 @@ and prints the icon the reply ends with (PROTOCOL, section 1.6).
 Options: --date YYYY-MM-DD (today, when the shell's clock is a day off; default: the shell's today)
          --entry-date YYYY-MM-DD (entry only: a back-dated entry; it is filed in date order)
          --after-pass (needed to touch SECURITY, after the passphrase check)
+         --from <file> (the text comes from this UTF-8 file and not from standard input)
 A note is named as in a [[link]]: the file's name without its folder and without .md.
 """
 import datetime, glob, os, re, subprocess, sys
 
+# UTF-8 in and out on every system; `--from <file>` stands in for a text on standard input
+if "--from" in sys.argv[:-1]: _i = sys.argv.index("--from"); sys.stdin = open(sys.argv[_i + 1], encoding="utf-8-sig"); del sys.argv[_i:_i + 2]
+for _s in (sys.stdin, sys.stdout):
+    try: _s.reconfigure(encoding="utf-8")
+    except Exception: pass
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.chdir(ROOT)
-try:
-    sys.stdout.reconfigure(encoding="utf-8")
-except Exception:
-    pass
 
 L0, L1, L2, L4 = "Level 0 - Router", "Level 1 - Topics", "Level 2 - Projects", "Level 4 - Outcache"
 SUFFIX = " - context"

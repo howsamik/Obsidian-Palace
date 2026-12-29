@@ -36,7 +36,7 @@ STALE_DAYS, INBOX_FULL = 21, 8000   # as in vault_check.py; an Inbox longer than
 GLANCE_WIDTH, GLANCE_ROWS = 110, 25  # the registries at a glance: characters per line, lines per registry
 
 def paths(patterns):
-    return sorted(p.replace(os.sep, "/") for pat in patterns for p in glob.glob(pat))
+    return sorted(p.replace(os.sep, "/") for pat in patterns for p in glob.glob(pat) if p != "AGENTS.md")   # that page is for other apps
 def name(p):
     return os.path.basename(p)[:-3]
 def stop(msg):

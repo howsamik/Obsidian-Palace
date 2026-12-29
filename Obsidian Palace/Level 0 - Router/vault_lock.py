@@ -10,14 +10,19 @@
                                                  `sec_check.py set` printed, on standard input. When one is set already it needs
                                                  a PASS first, and it locks the existing lines again with the new one.
 
+  --from <file> with any of them: the text comes from this UTF-8 file and not from standard input.
+
 Only the chosen text is locked. Everything else in the vault stays plain and can be overwritten in Obsidian at any time.
 """
 import datetime, glob, os, re, secrets, subprocess, sys
 sys.dont_write_bytecode = True
+# UTF-8 in and out on every system; `--from <file>` stands in for a text on standard input
+if "--from" in sys.argv[:-1]: _i = sys.argv.index("--from"); sys.stdin = open(sys.argv[_i + 1], encoding="utf-8-sig"); del sys.argv[_i:_i + 2]
+for _s in (sys.stdin, sys.stdout):
+    try: _s.reconfigure(encoding="utf-8")
+    except Exception: pass
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE); sys.path.insert(0, HERE); os.chdir(ROOT)
 import sec_check as S
-try: sys.stdout.reconfigure(encoding="utf-8")
-except Exception: pass
 SEC = "Level 0 - Router/SECURITY.md"
 BOX = re.compile(r"(?m)^> \[!lock\]- Locked · (\d{4}-\d\d-\d\d) · (.*)\n> `([\w.-]+)`[ \t]*$")
 def stop(m): print("NOT DONE:", m); sys.exit(2)

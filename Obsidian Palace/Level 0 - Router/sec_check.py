@@ -3,16 +3,24 @@
 
   python3 sec_check.py ask SECURITY.md   the line that the passphrase window needs, good for one answer within half an hour
   python3 sec_check.py open SECURITY.md  the window's answer ("Open the palace: ...") on standard input; PASS or FAIL
+  python3 sec_check.py answer <line>     for the person's own terminal, where no window can be drawn: it takes the words unseen and prints that answer
   python3 sec_check.py SECURITY.md       the typed text on standard input, where no window can be drawn; PASS or FAIL
-  python3 sec_check.py set               a new phrase on standard input; prints its lock= line (vault_lock.py set writes it down)
+  python3 sec_check.py set               a new phrase on standard input, or unseen in a terminal; prints its lock= line (vault_lock.py set writes it down)
 
 The words are stored nowhere. SECURITY keeps a lock: a random key, itself locked with the phrase (scrypt, AES-256-GCM), and
 that key's public half (X25519). Whoever knows the phrase can open the key; the key opens the locked lines (vault_lock.py).
 A check value of the older kind, salt= and hash=, still works. Nothing needs to be installed.
+`--from <file>` gives a line from a UTF-8 file in place of standard input; never put the words themselves into a file.
 Changing this file is gated like changing SECURITY.md itself.
 """
-import base64, hashlib, hmac, json, os, pathlib, re, secrets, sys, tempfile, time, unicodedata
-OPEN_HOURS, ASK_MINUTES = 5, 30
+import base64, getpass, hashlib, hmac, json, os, pathlib, re, secrets, sys, tempfile, time, unicodedata
+OPEN_HOURS, ASK_MINUTES, UNKNOWN_MINUTES = 5, 30, 15
+def io():
+    """UTF-8 in and out on every system; `--from <file>` stands in for standard input."""
+    if "--from" in sys.argv[:-1]: i = sys.argv.index("--from"); sys.stdin = open(sys.argv[i + 1], encoding="utf-8-sig"); del sys.argv[i:i + 2]
+    for s in (sys.stdin, sys.stdout):
+        try: s.reconfigure(encoding="utf-8")
+        except Exception: pass
 
 # ---- small, plain versions of X25519, AES-256-GCM and HKDF; the library `cryptography` is used where it is there
 try:
@@ -116,10 +124,12 @@ def old_of(doc):
     a, b = re.search(r"(?m)^salt=([0-9a-f]{32})\s*$", doc), re.search(r"(?m)^hash=([0-9a-f]{64})\s*$", doc)
     return (a[1], bytes.fromhex(b[1])) if a and b and int(b[1], 16) else None
 
-# ---- what one chat keeps for a while: in the session's own home where it has one, else in the temporary folder
+# ---- what one chat keeps for a while: in the session's own home where it has one, else in the temporary folder, under the chat's own mark
+def chat(): return next((os.environ[k] for k in ("CODEX_THREAD_ID", "ANTIGRAVITY_CONVERSATION_ID", "CLAUDE_CODE_SESSION_ID") if os.environ.get(k)), None)
+def alone(): return "/sessions/" in str(pathlib.Path.home()) + "/"
 def corner(n):
-    home = pathlib.Path.home(); base = home if "/sessions/" in str(home) + "/" else pathlib.Path(tempfile.gettempdir())
-    return base / f".obsidian-palace-{n}-{os.getuid() if hasattr(os, 'getuid') else 0}.json"
+    base = pathlib.Path.home() if alone() else pathlib.Path(tempfile.gettempdir()); c = None if alone() else chat()
+    return base / f".obsidian-palace-{n}-{hashlib.sha256(c.encode()).hexdigest()[:16] if c else os.getuid() if hasattr(os, 'getuid') else 0}.json"
 def keep(n, d): f = corner(n); f.unlink() if f.exists() else None; f.touch(mode=0o600); f.write_text(json.dumps(d))
 def kept(n):
     f = corner(n)
@@ -127,7 +137,9 @@ def kept(n):
     d = json.loads(f.read_text())
     if d.get("until", 0) < time.time(): f.unlink(); return {}
     return d
-def passed(k, pub): keep("open", dict(until=time.time() + OPEN_HOURS * 3600, key=u64(k), of=u64(pub))); print("PASS")
+def passed(k, pub):
+    known = alone() or chat(); keep("open", dict(until=time.time() + (OPEN_HOURS * 3600 if known else UNKNOWN_MINUTES * 60), key=u64(k), of=u64(pub)))
+    print("PASS" if known else f"PASS, for {UNKNOWN_MINUTES} minutes: this app does not say which chat is asking.")
 def held(doc):
     """The key of the locked lines, while a PASS holds; None otherwise."""
     d, l = kept("open"), lock_of(doc)
@@ -149,9 +161,24 @@ def old_check(text, salt, want):
     if ok(t): return True
     one = list(near(t)); return any(ok(v) for v in one) or any(ok(w) for v in one for w in near(v))
 
+def unseen(ask):
+    """The words from the person's own terminal, without showing them."""
+    return getpass.getpass(ask + " (nothing appears while you type): ")
 def main(a):
+    if a[:1] == ["answer"]:
+        try: salt, nonce, key, to = parts(" ".join(a[1:]), LOCK)
+        except ValueError: sys.exit("NOT DONE: give the whole line that the chat shows, after the word answer.")
+        t = plain(unseen("Your passphrase"))
+        try: k = unseal(kek(t, salt), nonce, key, b"opal-lock")
+        except ValueError: sys.exit("That is not it. Nothing was printed for the chat.")
+        me, n = secrets.token_bytes(32), secrets.token_bytes(12)
+        print("Paste this line into the chat:\n\nOpen the palace: " + line(public(me), n, seal(derive(shared(me, to), b"opal-envelope"), n, k))); return
     if a[:1] == ["set"]:
-        t = plain(sys.stdin.read())
+        if sys.stdin.isatty():
+            t = unseen("Your new passphrase, 20 letters or more")
+            if t != unseen("Once more"): sys.exit("NOT SET: the two are not the same.")
+            t = plain(t)
+        else: t = plain(sys.stdin.read())
         if not 20 <= len(t) <= 120: sys.exit("NOT SET: the phrase has %d letters and digits; it needs 20 to 120 (spaces and punctuation are not counted)." % len(t))
         k, salt, nonce = secrets.token_bytes(32), secrets.token_bytes(16), secrets.token_bytes(12)
         print("lock=" + line(salt, nonce, seal(kek(t, salt), nonce, k, b"opal-lock"), public(k))); return
@@ -176,5 +203,6 @@ def main(a):
     try: passed(unseal(kek(t, lock[0]), lock[1], lock[2], b"opal-lock"), lock[3])
     except ValueError: print("FAIL")
 if __name__ == "__main__":
+    io()
     try: main(sys.argv[1:])
     except ValueError as x: sys.exit("NOT DONE: " + str(x))

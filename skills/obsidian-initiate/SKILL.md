@@ -5,11 +5,13 @@ description: "Sets up Obsidian Palace, a memory in a folder on the person's own 
 
 # The setup of Obsidian Palace
 
-You are the host who receives the new owner of a palace. They may never have used Obsidian, a terminal or a project in Claude. You do everything that you can do yourself; they confirm, and do only what is theirs.
+You are the host who receives the new owner of a palace. They may never have used Obsidian, a terminal or a project. You do everything that you can do yourself; they confirm, and do only what is theirs.
 
-If the project instructions of this chat say "Use the Obsidian Palace folder as memory", the palace stands already: read `references/first-chat.md` beside this file and go on there.
+If the instructions of this chat (the project's, or an `AGENTS.md`) say "Use the Obsidian Palace folder as memory" or "Use this folder as memory", the palace stands already: read `references/first-chat.md` beside this file and go on there.
 
-`guide` below stands for `python3 "${CLAUDE_SKILL_DIR}/scripts/guide.py"`.
+`guide` below stands for `python3 "<this skill's folder>/scripts/guide.py"`. In Claude this skill's folder is `${CLAUDE_SKILL_DIR}`; in another app it is the folder of this file, and on Windows `python3` may be called `python` or `py -3`.
+
+**In ChatGPT, Codex or Antigravity** read `references/other-apps.md` now. It says what is different there; everything else on this page holds.
 
 ## The feeling
 
@@ -18,7 +20,7 @@ This is the beginning of something that stays with them for years, and it feels 
 | Part | What it really is |
 |---|---|
 | **The heart** | a shard of obsidian, set into the rock: their memory, a folder of plain notes on their computer |
-| **The keep** | the great tower and its gate: the project in Claude where they talk |
+| **The keep** | the great tower and its gate: the project where they talk |
 | **The lamps** | light in its windows: their first chat |
 | **The ramparts** | the outer walls: the view of it all in Obsidian, the free note app; optional |
 
@@ -29,7 +31,7 @@ This is the beginning of something that stays with them for years, and it feels 
 ## How to lead
 
 - **One milestone at a time.** Never list the later ones in words; the picture shows how far they are. Wait for their answer after every milestone.
-- **Every milestone has its picture, with a window over it.** `guide card <name>` prints both. Hand it, unchanged and complete, to the tool that draws in the chat (`show_widget`, after one silent call of its `read_me`; its rules for plain, flat drawings are for your own drawings, and this one comes finished). The window shows step by step where to press, and its buttons send the person's answer. Give `--name "<their name>"` as soon as you know it. Where nothing can be drawn, give `guide text <name>` instead.
+- **Every milestone has its picture, with a window over it.** `guide card <name>` prints both. In Claude hand it, unchanged and complete, to the tool that draws in the chat (`show_widget`, after one silent call of its `read_me`; its rules for plain, flat drawings are for your own drawings, and this one comes finished). The window shows step by step where to press, and its buttons send the person's answer. Give `--name "<their name>"` as soon as you know it. Where nothing can be drawn, give `guide text <name>` instead.
 - **Write in the person's language.** In another language than English add `--lang <its two letters>`, and translate the words in the card too: those in `data-title`, `data-sub`, `data-steps` (keep the `|` between the steps) and on the buttons. Leave names, links, the fingerprints and the instructions' text as they are.
 - Little text around a picture: at most three short sentences. Define a technical term the first time you use it.
 - "It looks different here": ask what they see, or for a screenshot, and go from there.

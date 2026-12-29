@@ -10,7 +10,15 @@ Obsidian Palace gives Claude a long-term memory that you own. It is a folder of 
 
 **Obsidian Palace or Opal Palace?** They have the same idea and are two separate things. Obsidian Palace keeps the memory as notes that you can open, read and change on your own computer. [Opal Palace](https://github.com/howsamik/Opal-Palace) keeps it in a private GitHub repository, so your computer can be off, and its files are made for Claude and not for reading by eye.
 
-**How new it is:** version 4 of the palace has been in use since 22 December 2026. The plugin with the guided setup, the passphrase window, the locked lines and the updates was first published on 28 December 2026 (release 4.1.0). Its scripts are covered by [tests](tests/test.sh); the guided setup has not been tried by many people yet.
+**How new it is:** version 4 of the palace has been in use since 22 December 2026. The plugin with the guided setup, the passphrase window, the locked lines and the updates was first published on 28 December 2026, and support for ChatGPT, Codex and Antigravity on 29 December 2026 (release 4.2.0). Its scripts are covered by [tests](tests); the guided setup has not been tried by many people yet, and **outside Claude the palace is a beta**.
+
+| App | State | What it needs |
+|---|---|---|
+| **Claude** | The palace was made for it, and its rules are tested with Claude's models | The desktop app |
+| **ChatGPT and Codex** | Beta | The desktop app, in Work or Codex, and Python 3.9 or newer |
+| **Antigravity** | Beta | The desktop app, Node.js, and Python 3.9 or newer |
+
+All of them can use the same folder, so that one memory serves every app. Whether other models keep the rules as strictly as Claude's do, the passphrase rule above all, has not been measured. Locked lines are safe in every app, because they are encrypted.
 
 This copy is blank. It has all the structure, rules and tools of version 4 and none of its maker's content. Wherever a file means you, it says `[user]`; the first chat puts your name there.
 
@@ -26,12 +34,14 @@ Obsidian Palace/           ← the palace: this folder goes onto your computer
 ├── Manual.md              ← the short guide, written for you
 ├── Noteboard.md           ← your scratch pad: write anything, Claude files it
 ├── The Operator.md        ← what the five levels mean
+├── AGENTS.md              ← the instructions for ChatGPT, Codex and Antigravity
 ├── Level 0 - Router/      ← the map, the rules, the security gate, the tools, and SETUP
 ├── Level 1 - Topics/      ← identity, preferences, tools, registries, logs (blank)
 ├── Level 2 - Projects/    ← one file and one folder per project (empty)
 ├── Level 3 - Workbench/   ← code projects, one folder each (index only)
 └── Level 4 - Outcache/    ← retired material (index only)
 skills/, .claude-plugin/   ← the plugin: guided setup, passphrase window, updates
+.codex-plugin/, .antigravity-plugin/, apps/, mcp_config.json   ← the same plugin for the other apps
 art/, docs/, tests/        ← its pictures and its tests
 LICENSE                    ← the licence, GPL-3.0
 ```
@@ -63,9 +73,36 @@ In Claude Code in a terminal, one line does the same: `/plugin install obsidian-
 /obsidian-initiate
 ```
 
+In ChatGPT, Codex and Antigravity see [below](#chatgpt-codex-and-antigravity-beta).
+
 A fortress is built while you set it up: first its heart, which is the folder with your memory, then the keep where you talk, then the light in its windows. Claude leads you one step at a time and waits for you after each. It writes the folder to the place you choose, with your name in it, and checks it. A window over the fortress shows where to press for the two things that only you can do: making the project and giving it the folder. You can stop at any point and type the command again later.
 
 After that, every new chat in the project opens the palace by itself. There is no command to remember.
+
+### ChatGPT, Codex and Antigravity (beta)
+
+**ChatGPT and Codex.** In the ChatGPT desktop app open **Settings**, then **Plugins**, and in the **Add** menu choose to add a marketplace. Enter `howsamik/Obsidian-Palace`, add it, and install **Obsidian Palace** from the list. In the Codex command line:
+
+```
+codex plugin marketplace add howsamik/Obsidian-Palace
+codex plugin add obsidian-palace@obsidian-palace
+```
+
+**Antigravity.** In a terminal:
+
+```
+agy plugin install https://github.com/howsamik/Obsidian-Palace
+```
+
+Without the command `agy`, download this repository as a zip and put its folder, named `obsidian-palace`, into `.gemini/config/plugins/` in your home folder.
+
+Then start a new chat in Work, Codex or Antigravity and write **"Set up Obsidian Palace"**. If you have a palace from Claude already, set up nothing: update it to 4.2.0 in Claude, then open its folder as a project in the other app. `AGENTS.md` in that folder tells the app what to do.
+
+Three things to know:
+
+- **Your notes are read by the company behind the app you use:** OpenAI in ChatGPT, Google in Antigravity.
+- **Write from one app at a time.** Two chats that change the same note at the same moment can lose one of the two changes.
+- **The windows** are drawn in the desktop apps only. In a command line or an editor the palace speaks in words, and the passphrase is typed into a terminal and never into the chat.
 
 ### By hand, without the plugin
 

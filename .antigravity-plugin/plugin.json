@@ -1,0 +1,14 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "obsidian-palace",
+  "displayName": "Obsidian Palace",
+  "version": "4.2.0",
+  "description": "A long-term memory in a folder of plain notes on your own computer, with a guided setup, a passphrase window and updates that keep your own changes. Beta in Antigravity.",
+  "logo": "docs/icon.png",
+  "author": { "name": "whysamik", "url": "https://github.com/howsamik" },
+  "homepage": "https://github.com/howsamik/Obsidian-Palace",
+  "repository": "https://github.com/howsamik/Obsidian-Palace",
+  "license": "GPL-3.0",
+  "keywords": ["memory", "notes", "obsidian"],
+  "suggestedPrompts": ["Set up Obsidian Palace", "Is there an update for my palace?"]
+}

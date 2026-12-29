@@ -1,0 +1,4 @@
+# The same bytes on every system: the fingerprints of the rules and pictures depend on it
+* text=auto eol=lf
+*.png binary
+*.jpg binary

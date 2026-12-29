@@ -10,6 +10,8 @@ import datetime, glob, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.chdir(ROOT)
+try: sys.stdout.reconfigure(encoding="utf-8")
+except Exception: pass
 
 CAP = {1: 16000, 2: 32000}   # state files, in characters (2.3)
 INBOX_MAX = 15               # entries before a flush is due (2.5)
@@ -37,7 +39,8 @@ def files(*pattern):
 # they are link targets, and their two index files are checked like the rest.
 core = {}                    # path -> level, checked in full
 for p in files("*.md"):      # the vault's root: The Operator and the user's own pages (2.13, 2.14)
-    core[p] = 0
+    if p != "AGENTS.md":     # the page for other apps: instructions, not a note
+        core[p] = 0
 for lvl in (0, 1, 2):
     for p in files(FOLDER[lvl], "*.md"):
         core[p] = lvl

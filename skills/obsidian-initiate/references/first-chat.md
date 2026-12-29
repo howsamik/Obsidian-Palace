@@ -1,6 +1,6 @@
 # The first chat in the palace
 
-For the chat in the new project, beside `SETUP.md` in the palace's Level 0. SETUP is the list of what is done and stays the authority: tick its steps there as it says. This page gives its steps their pictures. `guide` stands for the script that `obsidian-initiate` names; the rules in its *How to lead* and *The feeling* hold here too.
+For the chat in the new project, beside `SETUP.md` in the palace's Level 0. SETUP is the list of what is done and stays the authority: tick its steps there as it says. This page gives its steps their pictures. `guide` stands for the script that `obsidian-initiate` names, and in ChatGPT, Codex and Antigravity `other-apps.md` beside this page says how a card is shown; the rules in its *How to lead* and *The feeling* hold here too.
 
 They come from the setup in another chat, where a fortress was built step by step: its heart, a shard of obsidian (the folder), is set, its keep (this project) stands, and here its lamps are lit. Use their name; it stands in the files.
 

@@ -1,0 +1,24 @@
+{
+  "name": "obsidian-palace",
+  "version": "4.2.0",
+  "description": "A long-term memory in a folder of plain notes on your own computer. The plugin sets the palace up with you, draws its passphrase window and brings its updates; the rules live in the folder itself. Beta in ChatGPT and Codex.",
+  "author": { "name": "whysamik", "url": "https://github.com/howsamik" },
+  "homepage": "https://github.com/howsamik/Obsidian-Palace",
+  "repository": "https://github.com/howsamik/Obsidian-Palace",
+  "license": "GPL-3.0",
+  "keywords": ["memory", "notes", "obsidian"],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Obsidian Palace",
+    "shortDescription": "A memory you own, in plain notes (beta)",
+    "longDescription": "Obsidian Palace is a long-term memory in a folder of plain notes on your own computer: who you are, what you work on, what you decided and why. The plugin sets it up with you step by step, asks for your passphrase in a window that keeps the words to itself, and brings updates that leave your own changes alone. It needs the desktop app and Python 3.",
+    "developerName": "whysamik",
+    "category": "Productivity",
+    "capabilities": ["Interactive", "Read", "Write"],
+    "websiteURL": "https://github.com/howsamik/Obsidian-Palace",
+    "defaultPrompt": ["Set up Obsidian Palace", "Is there an update for my palace?"],
+    "brandColor": "#6B4FD6",
+    "composerIcon": "./docs/icon.svg",
+    "logo": "./docs/icon.png"
+  }
+}

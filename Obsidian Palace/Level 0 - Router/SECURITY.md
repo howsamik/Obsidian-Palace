@@ -79,7 +79,7 @@ The passphrase is not stored. `lock=` is a random key that is itself locked with
 
 ```
 lock=none
-script=1b2126d291a6f0272dad5712a927a913a737c2c7f0198f01732433e956945be9
+script=fbbb3866b7f176cb5756434d1bf0dcc705c281f20c682dde457fd253794e6f18
 ```
 
 **Setting it:** show the window for a new passphrase (the skill `obsidian-passphrase`). It sends "Set the lock: <a line>": give that message, copied exactly, to `python3 vault_lock.py set` on standard input, which writes the line above. Where no window can be drawn, give the typed phrase to `python3 sec_check.py set`, and what that prints to `vault_lock.py set`.

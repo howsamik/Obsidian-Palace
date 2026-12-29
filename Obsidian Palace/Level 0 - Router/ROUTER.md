@@ -2,7 +2,7 @@
 kind: index
 level: 0
 version: 4
-release: 4.1.0
+release: 4.2.0
 created: 2026-12-22
 updated: 2026-12-27
 tags: [routing]

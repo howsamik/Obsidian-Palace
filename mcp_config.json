@@ -1,0 +1,5 @@
+{
+  "mcpServers": {
+    "window": { "command": "node", "args": ["${PLUGIN_ROOT}/apps/window.mjs"] }
+  }
+}
